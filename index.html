@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DomainValuator - Know Your Domain's True Market Value</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0b2340;
+            --primary-accent: #ff7a59;
+            --primary-light: #4a90e2;
+            --neutral-light: #f5f7fa;
+            --neutral-mid: #e6e9ed;
+            --neutral-dark: #6b7785;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--neutral-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--primary-dark);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--primary-accent);
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #203a60 100%);
+            color: var(--text-light);
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ff7a59' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Domain Input Form */
+        .domain-form {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .domain-input {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .domain-input input {
+            flex: 1;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .domain-input button {
+            background: var(--primary-accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .domain-input button:hover {
+            background: #e65c3e;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge i {
+            margin-right: 0.5rem;
+            color: var(--primary-accent);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--neutral-dark);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--neutral-light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-accent);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        /* Results Section */
+        .results {
+            padding: 5rem 0;
+            background: var(--neutral-light);
+            display: none;
+        }
+
+        .results-visible {
+            display: block;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .domain-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .domain-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .confidence-badge {
+            background: var(--success);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .price-range {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .recommended-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin: 1rem 0;
+        }
+
+        .price-explanation {
+            color: var(--neutral-dark);
+            font-size: 1.1rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric {
+            background: var(--neutral-light);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .metric-score {
+            font-weight: 700;
+            color: var(--primary-accent);
+        }
+
+        .metric-bar {
+            height: 8px;
+            background: var(--neutral-mid);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .metric-fill {
+            height: 100%;
+            background: var(--primary-accent);
+            border-radius: 4px;
+        }
+
+        /* Comparable Sales */
+        .sales-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .sales-table th,
+        .sales-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--neutral-mid);
+        }
+
+        .sales-table th {
+            background: var(--primary-dark);
+            color: white;
+            font-weight: 600;
+        }
+
+        .sales-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .sales-table tr:hover {
+            background: var(--neutral-light);
+        }
+
+        .source-link {
+            color: var(--primary-accent);
+            text-decoration: none;
+        }
+
+        .source-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--text-light);
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 0 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .trust-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .domain-input {
+                flex-direction: column;
+                border-radius: var(--border-radius);
+            }
+            
+            .domain-input input {
+                border-radius: var(--border-radius) var(--border-radius) 0 0;
+            }
+            
+            .domain-input button {
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
+            }
+        }
+
+        /* RTL Support */
+        .rtl {
+            direction: rtl;
+        }
+
+        .rtl .domain-input input {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-globe"></i>
+                <span>DomainValuator</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">How It Works</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">API</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Know your domain's true market value</h1>
+            <p>Trusted, transparent valuations — powered by real sales data</p>
+            
+            <div class="domain-form">
+                <div class="domain-input">
+                    <input type="text" id="domainInput" placeholder="Enter your domain name (e.g., example.com)">
+                    <button id="evaluateBtn">
+                        <i class="fas fa-search-dollar"></i> Evaluate My Domain
+                    </button>
+                </div>
+            </div>
+            
+            <div class="trust-badges">
+                <div class="badge">
+                    <i class="fas fa-lock"></i>
+                    <span>SSL Secured</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>GDPR Compliant</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-database"></i>
+                    <span>Data Protection</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>How DomainValuator Works</h2>
+                <p>Our advanced algorithm analyzes multiple data points to provide accurate domain valuations</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Market Analysis</h3>
+                    <p>We compare your domain with recent sales data from NameBio and other marketplaces.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-search"></i>
+                    <h3>SEO Metrics</h3>
+                    <p>Traffic estimates, backlink quality, and SEO risk factors are evaluated.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-trademark"></i>
+                    <h3>Trademark Check</h3>
+                    <p>We identify potential trademark conflicts to assess legal risks.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-history"></i>
+                    <h3>Historical Data</h3>
+                    <p>Archive.org history and previous content reputation are analyzed.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-language"></i>
+                    <h3>Global Support</h3>
+                    <p>International domains and RTL languages like Arabic are fully supported.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Transparent Algorithm</h3>
+                    <p>Our valuation formula is open and explained in detail for full transparency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section (Initially Hidden) -->
+    <section class="results" id="resultsSection">
+        <div class="container">
+            <div class="section-title">
+                <h2>Domain Valuation Results</h2>
+                <p>Detailed analysis for <span id="resultDomain">example.com</span></p>
+            </div>
+            
+            <div class="result-card">
+                <div class="domain-header">
+                    <div class="domain-name" id="resultDomainName">example.com</div>
+                    <div class="confidence-badge" id="confidenceBadge">High Confidence</div>
+                </div>
+                
+                <div class="price-range">
+                    <div class="recommended-price" id="recommendedPrice">$12,500 - $16,800</div>
+                    <p class="price-explanation">Recommended listing price: <strong id="finalPrice">$14,200</strong></p>
+                    <p class="price-explanation">This price is computed from 14 weighted signals and comparable sales (see breakdown).</p>
+                </div>
+                
+                <div class="metrics-grid" id="metricsGrid">
+                    <!-- Metrics will be populated by JavaScript -->
+                </div>
+                
+                <div class="section-title">
+                    <h3>Comparable Sales from NameBio</h3>
+                    <p>Recent sales of similar domains that influenced this valuation</p>
+                </div>
+                
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th>Domain</th>
+                            <th>Sale Date</th>
+                            <th>Price</th>
+                            <th>Similarity</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTableBody">
+                        <!-- Sales data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DomainValuator</h3>
+                    <p>Advanced domain valuation technology powered by real market data and machine learning.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Data Sources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">NameBio</a></li>
+                        <li><a href="#">WHOIS Data</a></li>
+                        <li><a href="#">Archive.org</a></li>
+                        <li><a href="#">Semrush API</a></li>
+                        <li><a href="#">Ahrefs API</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 DomainValuator. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const evaluateBtn = document.getElementById('evaluateBtn');
+            const domainInput = document.getElementById('domainInput');
+            const resultsSection = document.getElementById('resultsSection');
+            const resultDomain = document.getElementById('resultDomain');
+            const resultDomainName = document.getElementById('resultDomainName');
+            const confidenceBadge = document.getElementById('confidenceBadge');
+            const recommendedPrice = document.getElementById('recommendedPrice');
+            const finalPrice = document.getElementById('finalPrice');
+            const metricsGrid = document.getElementById('metricsGrid');
+            const salesTableBody = document.getElementById('salesTableBody');
+            
+            // Sample metrics data
+            const metricsData = [
+                { name: 'Brandability', score: 87, weight: 15 },
+                { name: 'Length & Memorability', score: 92, weight: 10 },
+                { name: 'TLD Value (.com)', score: 100, weight: 12 },
+                { name: 'Keyword Commercial Intent', score: 78, weight: 12 },
+                { name: 'Domain Age', score: 65, weight: 8 },
+                { name: 'Traffic Estimate', score: 42, weight: 10 },
+                { name: 'Backlink Quality', score: 56, weight: 8 },
+                { name: 'Trademark Risk', score: 90, weight: 5 },
+                { name: 'Market Vertical', score: 85, weight: 7 },
+                { name: 'Comparable Sales', score: 76, weight: 13 }
+            ];
+            
+            // Sample sales data
+            const salesData = [
+                { domain: 'example.net', date: '2023-06-15', price: '$12,400', similarity: '87%', source: 'https://namebio.com/example.net' },
+                { domain: 'my-example.com', date: '2023-05-22', price: '$8,500', similarity: '76%', source: 'https://namebio.com/my-example.com' },
+                { domain: 'examplify.com', date: '2023-04-30', price: '$15,200', similarity: '82%', source: 'https://namebio.com/examplify.com' },
+                { domain: 'example-site.com', date: '2023-03-11', price: '$9,800', similarity: '71%', source: 'https://namebio.com/example-site.com' },
+                { domain: 'theexample.com', date: '2023-02-28', price: '$18,300', similarity: '89%', source: 'https://namebio.com/theexample.com' }
+            ];
+            
+            // Evaluate button click handler
+            evaluateBtn.addEventListener('click', function() {
+                const domain = domainInput.value.trim();
+                
+                if (domain) {
+                    // Update domain name in results
+                    resultDomain.textContent = domain;
+                    resultDomainName.textContent = domain;
+                    
+                    // Show results section
+                    resultsSection.classList.add('results-visible');
+                    
+                    // Scroll to results
+                    resultsSection.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Populate metrics
+                    populateMetrics();
+                    
+                    // Populate sales table
+                    populateSalesTable();
+                } else {
+                    alert('Please enter a domain name');
+                }
+            });
+            
+            // Populate metrics grid
+            function populateMetrics() {
+                metricsGrid.innerHTML = '';
+                
+                metricsData.forEach(metric => {
+                    const metricElement = document.createElement('div');
+                    metricElement.className = 'metric';
+                    
+                    metricElement.innerHTML = `
+                        <div class="metric-header">
+                            <span class="metric-name">${metric.name}</span>
+                            <span class="metric-score">${metric.score}/100</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" style="width: ${metric.score}%"></div>
+                        </div>
+                        <div class="metric-weight">Weight: ${metric.weight}%</div>
+                    `;
+                    
+                    metricsGrid.appendChild(metricElement);
+                });
+            }
+            
+            // Populate sales table
+            function populateSalesTable() {
+                salesTableBody.innerHTML = '';
+                
+                salesData.forEach(sale => {
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td>${sale.domain}</td>
+                        <td>${sale.date}</td>
+                        <td>${sale.price}</td>
+                        <td>${sale.similarity}</td>
+                        <td><a href="${sale.source}" class="source-link" target="_blank">View on NameBio</a></td>
+                    `;
+                    
+                    salesTableBody.appendChild(row);
+                });
+            }
+            
+            // RTL support toggle (for demonstration)
+            function toggleRTL() {
+                document.body.classList.toggle('rtl');
+            }
+            
+            // Initialize with example data
+            populateMetrics();
+            populateSalesTable();
+        });
+    </script>
+</body>
+</html>
